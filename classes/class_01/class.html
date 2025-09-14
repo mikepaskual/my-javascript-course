@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Class 1</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+  <div class="p-5 bg-primary text-white text-center">
+    <h1>Variables, data types and type casting</h1>
+  </div>
+  
+  <div class="container p-3 my-3">
+    <div class="row">
+      <div class="col-sm-3">
+        <div class="list-group">
+          <a class="list-group-item list-group-item-action" href="../../index.html">
+            <strong>Back to index</strong>
+          </a>
+          <a class="list-group-item list-group-item-action disabled" href="#" tabindex="-1" aria-disabled="true">
+            <strong>Previous</strong>
+          </a>
+          <a class="list-group-item list-group-item-action" href="../class_02/class.html">
+            <strong>Next</strong>
+          </a>
+        </div>
+      </div>
+      <div class="col-sm-9">
+	    <div class="container text-center">
+		  <h3>Reserved words list</h3>
+		  <table class="table table-bordered">
+	        <tr>
+    		    <td>abstract</td>
+    		    <td>arguments</td>
+    		    <td>await</td>
+    		    <td>boolean</td>
+			</tr>
+	        <tr>
+    		    <td>break</td>
+    		    <td>byte</td>
+    		    <td>case</td>
+    		    <td>catch</td>
+			</tr>
+	        <tr>
+    		    <td>char</td>
+    		    <td>class</td>
+    		    <td>const</td>
+    		    <td>continue</td>
+			</tr>
+	        <tr>
+    		    <td>debugger</td>
+    		    <td>default</td>
+    		    <td>delete</td>
+    		    <td>do</td>
+			</tr>
+	        <tr>
+    		    <td>double</td>
+    		    <td>else</td>
+    		    <td>enum</td>
+    		    <td>eval</td>
+			</tr>
+	        <tr>
+    		    <td>export</td>
+    		    <td>extends</td>
+    		    <td>false</td>
+    		    <td>final</td>
+			</tr>
+	        <tr>
+    		    <td>finally</td>
+    		    <td>float</td>
+    		    <td>for</td>
+    		    <td>function</td>
+			</tr>
+	        <tr>
+    		    <td>goto</td>
+    		    <td>implements</td>
+    		    <td>if</td>
+    		    <td>import</td>
+			</tr>
+	        <tr>
+    		    <td>in</td>
+    		    <td>instanceof</td>
+    		    <td>int</td>
+    		    <td>interface</td>
+			</tr>
+	        <tr>
+    		    <td>let</td>
+    		    <td>long</td>
+    		    <td>native</td>
+    		    <td>new</td>
+			</tr>
+	        <tr>
+    		    <td>null</td>
+    		    <td>package</td>
+    		    <td>private</td>
+    		    <td>protected</td>
+			</tr>
+	        <tr>
+    		    <td>public</td>
+    		    <td>return</td>
+    		    <td>short</td>
+    		    <td>static</td>
+			</tr>
+	        <tr>
+    		    <td>super</td>
+    		    <td>switch</td>
+    		    <td>synchronized</td>
+    		    <td>this</td>
+			</tr>
+	        <tr>
+    		    <td>throw</td>
+    		    <td>throws</td>
+    		    <td>transient</td>
+    		    <td>true</td>
+			</tr>
+	        <tr>
+    		    <td>try</td>
+    		    <td>typeof</td>
+    		    <td>var</td>
+    		    <td>void</td>
+			</tr>
+	        <tr>
+    		    <td>volatile</td>
+    		    <td>while</td>
+    		    <td>with</td>
+    		    <td>yield</td>
+		    </tr>
+		  </table>
+		</div>
+		
+		<br/>
+		
+		<div class="container">
+		  <h3 class="text-center">Declaring variables</h3>
+		  <p>We declare the <strong>variable</strong> to reserve a name for it. For the declarations, we use the 
+		    keywords <code>var</code> or <code>let</code> for <strong>variables</strong> and <code>const</code> for <strong>constants</strong>.</p>
+		  <div class="container border">
+		    <p><code>var height;</code></p>
+		    <p><code>console.log(height);</code> // -> undefined</p>
+		    <p><code>console.log(weight);</code> // -> Uncaught ReferenceError: weight is not defined</p>
+		  </div>
+		  
+		  <p>The keyword <code>var</code> comes from the original JavaScript syntax, and the keyword <code>let</code> was 
+		    introduced much later.</p>
+			
+		  <p>One of the basic differences in the use of <code>var</code> and <code>let</code> is that <code>let</code> prevents 
+		    us from declaring another variable with the same name (an error is generated). Using <code>var</code> allows you 
+			to re-redeclared a variable, which can potentially lead to errors in the program execution.</p>
+		  <div class="container border">
+		    <p><code>var height;</code></p>
+		    <p><code>var height;</code></p>
+		    <p><code>console.log(height);</code> // -> undefined</p>
+		  </div>
+		  
+		  <p>The example above demonstrates the possibility of re-declaring a variable using the keyword <code>var</code>. 
+		    In this situation, it will not cause an error, but in more complex programs a redeclaration, especially by accident, 
+			may no longer be without consequences. When declaring with <code>let</code>, the interpreter checks whether such 
+			a variable has already been declared, no matter if <code>let</code> or <code>var</code> is used in the previous declaration</p>
+	      <div class="container border">
+		    <p><code>let height;</code></p>
+		    <p><code>let height;</code> // -> Uncaught SyntaxError: Identifier 'height' has already been declared</p>
+		    <p><code>console.log(height);</code></p>
+		  </div>
+		</div>
+		
+		<br/>
+		
+		<div class="container">
+		  <h3 class="text-center">Declarations and strict mode</h3>
+		  <p>JavaScript had some major changes introduced in 2009 and 2015. Most of these changes extended the language sintax with 
+		    new elements, but some of them concerned only the operation of the JavaScript interpreters. Often it was about clarifying 
+			the interpreter's behavior in potentially erroneous situations, such as in cases of variable initialization without any prior declaration.</p>
+		  <div class="container border">
+		    <p><code>height = 180;</code></p>
+		    <p><code>console.log(height);</code> // -> 180</p>
+		  </div>
+		  
+		  <p>At first glance, you can see that we've forgotten to declare the variable height. The original JavaScript syntax allowed for such negligence, 
+		    and at the momment of the initialization it made this declaration for us. It seems like quite a good solution, but unfortunately it can sometimes 
+			lead to ambiguous and potentially erroneous situations.</p>
+		  <div class="container border">
+		    <p><code>"use strict";</code></p>
+		    <p><code>height = 180;</code> // -> Uncaught ReferenceError: height is not defined</p>
+		    <p><code>console.log(height);</code></p>
+		  </div>
+		  
+		  <p>At the beginning of our code, we've added <code>"use strict"</code>. The sentence must be placed at the very beginning of the code. 
+		    It will cause the interpreter to deal with the rest of the code using strict mode, which is the modern JavaScript standard.</p>
+		</div>
+		
+		<br/>
+		
+		<div class="container">
+		  <h3 class="text-center">Scope</h3>
+		  <p>If we declare any variable or constant using <code>let</code> or <code>const</code>, respectively, outside the code blocks, they will be <strong>global</strong>.
+		    By this we mean that their names will be visible throughout the program, outside blocks, inside blocks, in functions, and so on. We will be able to refer to them 
+			anywhere by their names, and of course have access to their values.</p>
+		  <p>What happens if we declare something using <code>let</code> or <code>const</code> inside a block? This will create a local variable or constant. It will be only 
+		    inside the block in which it was declared and in blocks that can optionally be nested in it.</p>
+		  <div class="container border">
+		    <p><code>let height = 180;</code></p>
+		    <p><code>{</code></p>
+		    <p><code>let weight = 70;</code></p>
+		    <p><code>console.log(height);</code> // -> 180</p>
+		    <p><code>console.log(weight);</code> // -> 70</p>
+		    <p><code>}</code></p>
+		    <p><code>console.log(height);</code> // -> 180</p>
+		    <p><code>console.log(weight);</code> // -> Uncaught ReferenceError: weight is not defined</p>
+		  </div>
+		  
+		  <p>The height variable, declared outside the block, is global. The weight variable is local - its scope is limited by the block in which it was declared. 
+		    This is clearly visible when trying to display the values of both variables inside and outside the block. We can also test the case with nested blocks:</p>
+		  <div class="container border">
+		    <p><code>let height = 200;</code></p>
+		    <p><code>{</code></p>
+		    <p><code>let weight = 100;</code></p>
+		    <p><code>{</code></p>
+		    <p><code>let info = "tall";</code></p>
+		    <p><code>console.log(height);</code> // -> 200</p>
+		    <p><code>console.log(weight);</code> // -> 100</p>
+		    <p><code>console.log(info);</code> // -> tall</p>
+		    <p><code>}</code></p>
+		    <p><code>console.log(height);</code> // -> 200</p>
+		    <p><code>console.log(weight);</code> // -> 100</p>
+		    <p><code>console.log(info);</code> // -> Uncaught ReferenceError: info is not defined</p>
+		    <p><code>}</code></p>
+		  </div>
+		  
+		  <p>As you can see, the info variable declared in the most internal block is visible only inside it. The weight variable is visible both inside the block in which 
+		    it was declared and inside the block nested in it. And the global variable height is visible everywhere.</p>
+		  <p>In the case of variable declarations using the keyword <code>var</code>, the situation is slightly different. The variable declared using it outside the blocks will, 
+		    as in the case of <code>let</code>, be global, in other words, it will be visible everywhere. If you declare it inside a block, then... well, it will usually turn out to be global again.</p>
+		  <div class="container border">
+		    <p><code>var height = 180;</code></p>
+		    <p><code>{</code></p>
+		    <p><code>var weight = 70;</code></p>
+		    <p><code>console.log(height);</code> // -> 180</p>
+		    <p><code>console.log(weight);</code> // -> 70</p>
+		    <p><code>}</code></p>
+		    <p><code>console.log(height);</code> // -> 180</p>
+		    <p><code>console.log(weight);</code> // -> 70</p>
+		  </div>
+		  
+		  <p>As expected, both variables, <strong>height</strong> and <strong>weight</strong>, turn out to be global. Will the variables declared using <code>var</code> always, regardless of the place 
+		    of declaration, be global? Definitely not. The problem is that <code>var</code> ignores ordinary program blocks, treating them as if they do not exist. So in what situation can we declare 
+			a local variable using <code>var</code>? Only inside a function.</p>
+	      <p>If we declare a variable using the keyword <code>var</code> inside a function, its scope will be limited only to the inside of that function (it's a local scope). This means that the 
+		    variable name will be correctly recognized only inside this function.</p>
+		  <div class="container border">
+		    <p><code>var globalGreeting = "Good";</code></p>
+		    <p><code>function testFunction() {</code></p>
+		    <p><code>var localGreeting = "Morning";</code></p>
+		    <p><code>console.log("function:");</code></p>
+		    <p><code>console.log(globalGreeting);</code></p>
+		    <p><code>console.log(localGreeting);</code></p>
+		    <p><code>}</code></p>
+		    <p><code>testFunction();</code></p>
+		    <p><code>console.log("main program");</code></p>
+		    <p><code>console.log(globalGreeting);</code></p>
+		    <p><code>console.log(localGreeting);</code> // -> Uncaught ReferenceError: localGreeting is not defined</p>
+		  </div>
+          
+		  <p>In the example, we declared the global variable <strong>globalGreeting</strong>. Then we defined the <strong>testFunction</strong> function, inside which we declared the local 
+		    variable <strong>localGreeting</strong>. Then we called the <strong>testFunction</strong> function, which resulted in writing out the values of both variables (inside the function, 
+			we have access to both the global variable and the local ones). Attempting to access the local variable <strong>localGreeting</strong> outside the function will fail. So we've finally 
+			succeeded in demonstrating that variable declarations using the word <strong>var</strong> can also be local.</p>
+		</div>
+		
+		<br/>
+		
+		<div class="container">
+		  <h3 class="text-center">Variable shadowing</h3>
+		</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
